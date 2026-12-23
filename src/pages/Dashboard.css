@@ -1,0 +1,107 @@
+.dashboard {
+  flex: 1;
+  padding: 40px;
+  min-width: 0;
+}
+
+.dashboard-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.dashboard-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+}
+
+.search-input {
+  width: 260px;
+  padding: 12px 16px;
+  border: 1px solid #eeeeee;
+  border-radius: 10px;
+  outline: none;
+  font-size: 14px;
+}
+
+.welcome-section {
+  margin-bottom: 36px;
+}
+
+.welcome-section h2 {
+  font-size: 24px;
+  margin-bottom: 8px;
+}
+
+.welcome-section p {
+  color: #888995;
+  font-size: 14px;
+}
+
+.overview-section,
+.tasks-section {
+  background-color: #ffffff;
+  padding: 24px;
+  border-radius: 16px;
+  margin-bottom: 24px;
+}
+
+.overview-section h2,
+.tasks-section h2 {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.overview-items {
+  display: flex;
+  gap: 32px;
+  color: #777783;
+  font-size: 14px;
+  flex-wrap: wrap;
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.add-task-section {
+  background-color: #ffffff;
+  padding: 24px;
+  border-radius: 16px;
+  margin-bottom: 24px;
+}
+
+.add-task-section h2 {
+  font-size: 18px;
+  margin-bottom: 18px;
+}
+
+.add-task-section form {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.add-task-section input {
+  flex: 1;
+  min-width: 180px;
+  padding: 12px;
+  border: 1px solid #eeeeee;
+  border-radius: 8px;
+  outline: none;
+}
+
+.add-task-section input:focus {
+  border-color: #8175e5;
+}
+
+.add-task-section button {
+  padding: 12px 20px;
+  border: none;
+  border-radius: 8px;
+  background-color: #8175e5;
+  color: white;
+  cursor: pointer;
+}

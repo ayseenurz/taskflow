@@ -1,0 +1,31 @@
+.stat-card {
+  flex: 1;
+  min-width: 180px;
+  background-color: #ffffff;
+  border: 1px solid #eeeeee;
+  border-radius: 14px;
+  padding: 22px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.stat-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 24px rgba(36, 37, 43, 0.06);
+}
+
+.stat-card-title {
+  color: #888995;
+  font-size: 13px;
+  margin-bottom: 16px;
+}
+
+.stat-card-value {
+  font-size: 30px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.stat-card-description {
+  color: #9999a5;
+  font-size: 12px;
+}
