@@ -29,16 +29,21 @@
   list-style: none;
 }
 
-.sidebar-list li {
+.sidebar-list a {
+  display: block;
   padding: 12px;
   border-radius: 8px;
-  margin-bottom: 6px;
   color: #777783;
   font-size: 14px;
-  cursor: pointer;
+  text-decoration: none;
+  transition: background-color 0.2s ease;
 }
 
-.sidebar-list li.active {
+.sidebar-list a:hover {
+  background-color: #f5f3ff;
+}
+
+.sidebar-list a.active {
   background-color: #eeeafe;
   color: #6555c8;
   font-weight: 600;

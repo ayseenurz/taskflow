@@ -105,3 +105,40 @@
   color: white;
   cursor: pointer;
 }
+.empty-message {
+  color: #888995;
+  font-size: 14px;
+  padding: 20px 0;
+}
+.filter-section {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.filter-buttons button,
+.filter-section select {
+  padding: 10px 14px;
+  border: 1px solid #eeeeee;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #777783;
+  cursor: pointer;
+  font-size: 13px;
+}
+
+.filter-buttons button.active {
+  background-color: #eeeafe;
+  color: #6555c8;
+  border-color: #eeeafe;
+  font-weight: 600;
+}
