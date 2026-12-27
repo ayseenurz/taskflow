@@ -1,0 +1,20 @@
+.tasks-page {
+  flex: 1;
+  min-width: 0;
+  padding: 40px;
+}
+
+.page-header {
+  margin-bottom: 32px;
+}
+
+.page-header h1 {
+  font-size: 28px;
+  font-weight: 700;
+  margin-bottom: 8px;
+}
+
+.page-header p {
+  color: #888995;
+  font-size: 14px;
+}

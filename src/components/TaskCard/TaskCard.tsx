@@ -1,13 +1,14 @@
+import { useTasks } from "../context/TaskContext";
 import type { Task } from "../../types/task";
 import "./TaskCard.css";
 
 type TaskCardProps = {
   task: Task;
-  onToggle: (id: number) => void;
-  onDelete: (id: number) => void;
 };
 
-function TaskCard({ task, onToggle, onDelete }: TaskCardProps) {
+function TaskCard({ task }: TaskCardProps) {
+  const { toggleTask, deleteTask } = useTasks();
+
   return (
     <article className="task-card">
       <div className="task-card-content">
@@ -25,13 +26,13 @@ function TaskCard({ task, onToggle, onDelete }: TaskCardProps) {
           {task.completed ? "Completed" : "In Progress"}
         </span>
 
-        <button onClick={() => onToggle(task.id)}>
+        <button onClick={() => toggleTask(task.id)}>
           {task.completed ? "Undo" : "Complete"}
         </button>
 
         <button
           className="delete-button"
-          onClick={() => onDelete(task.id)}
+          onClick={() => deleteTask(task.id)}
         >
           Delete
         </button>

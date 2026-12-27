@@ -1,24 +1,33 @@
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Sidebar from "./components/Sidebar/Sidebar";
+
 import Dashboard from "./pages/Dashboard";
+import MyTasks from "./pages/MyTasks";
+import Today from "./pages/Today";
+import Upcoming from "./pages/Upcoming";
+import Completed from "./pages/Completed";
+
+import { TaskProvider } from "./components/context/TaskContext";
 
 import "./App.css";
 
 function App() {
   return (
     <BrowserRouter>
-      <div className="app">
-        <Sidebar />
+      <TaskProvider>
+        <div className="app">
+          <Sidebar />
 
-        <Routes>
-          <Route path="/" element={<Dashboard />} />
-          <Route path="/tasks" element={<h1>My Tasks</h1>} />
-          <Route path="/today" element={<h1>Today</h1>} />
-          <Route path="/upcoming" element={<h1>Upcoming</h1>} />
-          <Route path="/completed" element={<h1>Completed</h1>} />
-        </Routes>
-      </div>
+          <Routes>
+            <Route path="/" element={<Dashboard />} />
+            <Route path="/tasks" element={<MyTasks />} />
+            <Route path="/today" element={<Today />} />
+            <Route path="/upcoming" element={<Upcoming />} />
+            <Route path="/completed" element={<Completed />} />
+          </Routes>
+        </div>
+      </TaskProvider>
     </BrowserRouter>
   );
 }
