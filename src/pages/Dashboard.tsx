@@ -7,7 +7,7 @@ import "./Dashboard.css";
 import StatCard from "../components/StatCard/StatCard";
 import TaskCard from "../components/TaskCard/TaskCard";
 
-import { useTasks } from "../components/context/TaskContext";
+import { useTasks } from "../context/TaskContext";
 import { getTodayDate } from "../utils/date";
 
 function Dashboard() {

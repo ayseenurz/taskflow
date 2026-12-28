@@ -8,7 +8,7 @@ import Today from "./pages/Today";
 import Upcoming from "./pages/Upcoming";
 import Completed from "./pages/Completed";
 
-import { TaskProvider } from "./components/context/TaskContext";
+import { TaskProvider } from "./context/TaskContext";
 
 import "./App.css";
 

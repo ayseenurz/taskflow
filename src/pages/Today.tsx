@@ -1,4 +1,4 @@
-import { useTasks } from "../components/context/TaskContext";
+import { useTasks } from "../context/TaskContext";
 import { getTodayDate } from "../utils/date";
 import TaskList from '../components/TaskList/Tasklist';
 import "./Pages.css";

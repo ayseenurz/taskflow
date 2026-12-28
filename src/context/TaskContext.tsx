@@ -1,3 +1,4 @@
+
 import {
   createContext,
   useContext,
@@ -6,11 +7,14 @@ import {
 } from "react";
 
 import type { ReactNode } from "react";
-import type { Task } from "../../types/task";
+import type { Task } from "../types/task";
+
+type TaskData = Omit<Task, "id" | "completed">;
 
 type TaskContextType = {
   tasks: Task[];
-  addTask: (task: Omit<Task, "id" | "completed">) => void;
+  addTask: (task: TaskData) => void;
+  updateTask: (taskId: number, taskData: TaskData) => void;
   toggleTask: (taskId: number) => void;
   deleteTask: (taskId: number) => void;
 };
@@ -18,6 +22,16 @@ type TaskContextType = {
 const TaskContext = createContext<TaskContextType | undefined>(
   undefined
 );
+
+function getTodayDate(): string {
+  const today = new Date();
+
+  const year = today.getFullYear();
+  const month = String(today.getMonth() + 1).padStart(2, "0");
+  const day = String(today.getDate()).padStart(2, "0");
+
+  return `${year}-${month}-${day}`;
+}
 
 function getInitialTasks(): Task[] {
   const savedTasks = localStorage.getItem("taskflow-tasks");
@@ -28,6 +42,7 @@ function getInitialTasks(): Task[] {
 
       return parsedTasks.map((task) => ({
         ...task,
+        priority: task.priority ?? "Medium",
         dueDate: task.dueDate || getTodayDate(),
       }));
     } catch {
@@ -66,16 +81,6 @@ function getInitialTasks(): Task[] {
   ];
 }
 
-function getTodayDate(): string {
-  const today = new Date();
-
-  const year = today.getFullYear();
-  const month = String(today.getMonth() + 1).padStart(2, "0");
-  const day = String(today.getDate()).padStart(2, "0");
-
-  return `${year}-${month}-${day}`;
-}
-
 type TaskProviderProps = {
   children: ReactNode;
 };
@@ -83,11 +88,13 @@ type TaskProviderProps = {
 export function TaskProvider({ children }: TaskProviderProps) {
   const [tasks, setTasks] = useState<Task[]>(getInitialTasks);
 
+  // Görevler değiştiğinde localStorage güncellenir.
   useEffect(() => {
     localStorage.setItem("taskflow-tasks", JSON.stringify(tasks));
   }, [tasks]);
 
-  function addTask(taskData: Omit<Task, "id" | "completed">) {
+  // Yeni görev ekleme
+  function addTask(taskData: TaskData) {
     const newTask: Task = {
       ...taskData,
       id: Date.now(),
@@ -97,6 +104,18 @@ export function TaskProvider({ children }: TaskProviderProps) {
     setTasks((currentTasks) => [...currentTasks, newTask]);
   }
 
+  // Mevcut görevi güncelleme
+  function updateTask(taskId: number, taskData: TaskData) {
+    setTasks((currentTasks) =>
+      currentTasks.map((task) =>
+        task.id === taskId
+          ? { ...task, ...taskData }
+          : task
+      )
+    );
+  }
+
+  // Görevi tamamlama veya geri alma
   function toggleTask(taskId: number) {
     setTasks((currentTasks) =>
       currentTasks.map((task) =>
@@ -107,6 +126,7 @@ export function TaskProvider({ children }: TaskProviderProps) {
     );
   }
 
+  // Görev silme
   function deleteTask(taskId: number) {
     setTasks((currentTasks) =>
       currentTasks.filter((task) => task.id !== taskId)
@@ -118,6 +138,7 @@ export function TaskProvider({ children }: TaskProviderProps) {
       value={{
         tasks,
         addTask,
+        updateTask,
         toggleTask,
         deleteTask,
       }}

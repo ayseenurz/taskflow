@@ -1,5 +1,13 @@
-import { useTasks } from "../context/TaskContext";
-import type { Task } from "../../types/task";
+
+import { useState } from "react";
+
+import { useTasks } from "../../context/TaskContext";
+import type {
+  Task,
+  TaskCategory,
+  TaskPriority,
+} from "../../types/task";
+
 import "./TaskCard.css";
 
 type TaskCardProps = {
@@ -7,36 +15,171 @@ type TaskCardProps = {
 };
 
 function TaskCard({ task }: TaskCardProps) {
-  const { toggleTask, deleteTask } = useTasks();
+  const { toggleTask, deleteTask, updateTask } = useTasks();
+
+  // Düzenleme formunun açık/kapalı durumunu tutar.
+  const [isEditing, setIsEditing] = useState(false);
+
+  // Form alanlarının state'leri
+  const [title, setTitle] = useState(task.title);
+  const [description, setDescription] = useState(task.description);
+  const [category, setCategory] = useState<TaskCategory>(task.category);
+  const [priority, setPriority] = useState<TaskPriority>(task.priority);
+  const [dueDate, setDueDate] = useState(task.dueDate);
+
+  const priorityClass = (task.priority ?? "Medium").toLowerCase();
+
+  // Düzenleme işlemini kaydet
+  function handleUpdateTask(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+
+    if (!title.trim()) {
+      return;
+    }
+
+    updateTask(task.id, {
+      title: title.trim(),
+      description: description.trim(),
+      category,
+      priority,
+      dueDate,
+    });
+
+    setIsEditing(false);
+  }
+
+  // Düzenlemeyi iptal et ve eski bilgileri geri yükle
+  function handleCancelEdit() {
+    setTitle(task.title);
+    setDescription(task.description);
+    setCategory(task.category);
+    setPriority(task.priority ?? "Medium");
+    setDueDate(task.dueDate);
+
+    setIsEditing(false);
+  }
 
   return (
-    <article className="task-card">
-      <div className="task-card-content">
-        <h3 className={task.completed ? "completed" : ""}>
-          {task.title}
-        </h3>
+    <article
+      className={`task-card ${task.completed ? "task-completed" : ""}`}
+    >
+      {isEditing ? (
+        <form className="edit-task-form" onSubmit={handleUpdateTask}>
+          <h3>Edit Task</h3>
 
-        <p>{task.description}</p>
+          <input
+            type="text"
+            value={title}
+            onChange={(event) => setTitle(event.target.value)}
+            placeholder="Task title"
+            required
+          />
 
-        <span className="task-category">{task.category}</span>
-      </div>
+          <textarea
+            value={description}
+            onChange={(event) => setDescription(event.target.value)}
+            placeholder="Task description"
+            rows={3}
+          />
 
-      <div className="task-card-actions">
-        <span className="task-status">
-          {task.completed ? "Completed" : "In Progress"}
-        </span>
+          <div className="edit-task-row">
+            <select
+              value={category}
+              onChange={(event) =>
+                setCategory(event.target.value as TaskCategory)
+              }
+            >
+              <option value="Personal">Personal</option>
+              <option value="Work">Work</option>
+              <option value="Development">Development</option>
+            </select>
 
-        <button onClick={() => toggleTask(task.id)}>
-          {task.completed ? "Undo" : "Complete"}
-        </button>
+            <select
+              value={priority}
+              onChange={(event) =>
+                setPriority(event.target.value as TaskPriority)
+              }
+            >
+              <option value="Low">Low Priority</option>
+              <option value="Medium">Medium Priority</option>
+              <option value="High">High Priority</option>
+            </select>
+          </div>
 
-        <button
-          className="delete-button"
-          onClick={() => deleteTask(task.id)}
-        >
-          Delete
-        </button>
-      </div>
+          <input
+            type="date"
+            value={dueDate}
+            onChange={(event) => setDueDate(event.target.value)}
+            required
+          />
+
+          <div className="edit-task-actions">
+            <button type="submit" className="save-button">
+              Save Changes
+            </button>
+
+            <button
+              type="button"
+              className="cancel-button"
+              onClick={handleCancelEdit}
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      ) : (
+        <>
+          <div className="task-card-content">
+            <div className="task-card-top">
+              <span className="task-category">{task.category}</span>
+
+              <span className={`task-priority ${priorityClass}`}>
+                {task.priority ?? "Medium"}
+              </span>
+            </div>
+
+            <h3 className={task.completed ? "completed" : ""}>
+              {task.title}
+            </h3>
+
+            {task.description && (
+              <p className="task-description">{task.description}</p>
+            )}
+
+            <span className="task-due-date">
+              Due: {task.dueDate}
+            </span>
+          </div>
+
+          <div className="task-card-actions">
+            <span className="task-status">
+              {task.completed ? "Completed" : "In Progress"}
+            </span>
+
+            <button
+              type="button"
+              onClick={() => setIsEditing(true)}
+            >
+              Edit
+            </button>
+
+            <button
+              type="button"
+              onClick={() => toggleTask(task.id)}
+            >
+              {task.completed ? "Undo" : "Complete"}
+            </button>
+
+            <button
+              type="button"
+              className="delete-button"
+              onClick={() => deleteTask(task.id)}
+            >
+              Delete
+            </button>
+          </div>
+        </>
+      )}
     </article>
   );
 }
