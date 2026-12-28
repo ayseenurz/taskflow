@@ -1,13 +1,12 @@
-
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 
+import type { TaskFilter, TaskCategory, TaskPriority } from "../types/task";
 import "./Dashboard.css";
 
 import StatCard from "../components/StatCard/StatCard";
 import TaskCard from "../components/TaskCard/TaskCard";
 
-import type { TaskFilter, TaskCategory } from "../types/task";
 import { useTasks } from "../components/context/TaskContext";
 import { getTodayDate } from "../utils/date";
 
@@ -18,14 +17,18 @@ function Dashboard() {
   // Filtreleme state'leri
   const [activeFilter, setActiveFilter] = useState<TaskFilter>("all");
 
-  const [activeCategory, setActiveCategory] = useState<
-    TaskCategory | "All"
-  >("All");
+  const [activeCategory, setActiveCategory] = useState<TaskCategory | "All">(
+    "All",
+  );
 
   // Form state'leri
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [dueDate, setDueDate] = useState(getTodayDate());
+
+  // Yeni görev eklerken kategori ve öncelik seçimi için state'ler
+  const [category, setCategory] = useState<TaskCategory>("Personal");
+  const [priority, setPriority] = useState<TaskPriority>("Medium");
 
   // Arama state'leri
   const [search, setSearch] = useState("");
@@ -56,20 +59,21 @@ function Dashboard() {
     addTask({
       title: trimmedTitle,
       description: description.trim(),
-      category: "Personal",
+      category,
+      priority,
       dueDate,
     });
 
     // Formu temizle
     setTitle("");
     setDescription("");
+    setCategory("Personal");
+    setPriority("Medium");
     setDueDate(getTodayDate());
   }
 
   // İstatistikler
-  const completedCount = tasks.filter(
-    (task) => task.completed
-  ).length;
+  const completedCount = tasks.filter((task) => task.completed).length;
 
   const inProgressCount = tasks.length - completedCount;
 
@@ -86,16 +90,14 @@ function Dashboard() {
       task.category.toLowerCase().includes(searchValue);
 
     const matchesCategory =
-      activeCategory === "All" ||
-      task.category === activeCategory;
+      activeCategory === "All" || task.category === activeCategory;
 
     let matchesStatus = true;
 
     if (activeFilter === "today") {
       matchesStatus = task.dueDate === today;
     } else if (activeFilter === "upcoming") {
-      matchesStatus =
-        task.dueDate > today && !task.completed;
+      matchesStatus = task.dueDate > today && !task.completed;
     } else if (activeFilter === "completed") {
       matchesStatus = task.completed;
     }
@@ -105,7 +107,6 @@ function Dashboard() {
 
   return (
     <main className="dashboard">
-
       {/* Header */}
       <header className="dashboard-header">
         <h1>Dashboard</h1>
@@ -167,10 +168,30 @@ function Dashboard() {
             type="text"
             placeholder="Task description"
             value={description}
-            onChange={(event) =>
-              setDescription(event.target.value)
-            }
+            onChange={(event) => setDescription(event.target.value)}
           />
+
+          <select
+            value={category}
+            onChange={(event) =>
+              setCategory(event.target.value as TaskCategory)
+            }
+          >
+            <option value="Personal">Personal</option>
+            <option value="Work">Work</option>
+            <option value="Development">Development</option>
+          </select>
+
+          <select
+            value={priority}
+            onChange={(event) =>
+              setPriority(event.target.value as TaskPriority)
+            }
+          >
+            <option value="Low">Low Priority</option>
+            <option value="Medium">Medium Priority</option>
+            <option value="High">High Priority</option>
+          </select>
 
           <input
             type="date"
@@ -222,9 +243,7 @@ function Dashboard() {
         <select
           value={activeCategory}
           onChange={(event) =>
-            setActiveCategory(
-              event.target.value as TaskCategory | "All"
-            )
+            setActiveCategory(event.target.value as TaskCategory | "All")
           }
         >
           <option value="All">All Categories</option>
@@ -240,17 +259,12 @@ function Dashboard() {
 
         <div className="task-list">
           {filteredTasks.length > 0 ? (
-            filteredTasks.map((task) => (
-              <TaskCard key={task.id} task={task} />
-            ))
+            filteredTasks.map((task) => <TaskCard key={task.id} task={task} />)
           ) : (
-            <p className="empty-message">
-              No tasks found.
-            </p>
+            <p className="empty-message">No tasks found.</p>
           )}
         </div>
       </section>
-
     </main>
   );
 }

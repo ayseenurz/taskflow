@@ -42,6 +42,7 @@ function getInitialTasks(): Task[] {
       description: "Create the main dashboard interface",
       category: "Development",
       completed: false,
+      priority: "Medium",
       dueDate: getTodayDate(),
     },
     {
@@ -50,6 +51,7 @@ function getInitialTasks(): Task[] {
       description: "Prepare the project README file",
       category: "Work",
       completed: true,
+      priority: "High",
       dueDate: getTodayDate(),
     },
     {
@@ -58,6 +60,7 @@ function getInitialTasks(): Task[] {
       description: "Continue reading the current book",
       category: "Personal",
       completed: false,
+      priority: "Low",
       dueDate: getTodayDate(),
     },
   ];
