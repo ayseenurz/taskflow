@@ -1,14 +1,11 @@
-
 import { useState } from "react";
 
 import { useTasks } from "../../context/TaskContext";
-import type {
-  Task,
-  TaskCategory,
-  TaskPriority,
-} from "../../types/task";
+import type { Task, TaskCategory, TaskPriority } from "../../types/task";
 
 import "./TaskCard.css";
+
+import ConfirmDialog from "../ConfirmDialog/ConfirmDialog";
 
 type TaskCardProps = {
   task: Task;
@@ -26,6 +23,8 @@ function TaskCard({ task }: TaskCardProps) {
   const [category, setCategory] = useState<TaskCategory>(task.category);
   const [priority, setPriority] = useState<TaskPriority>(task.priority);
   const [dueDate, setDueDate] = useState(task.dueDate);
+
+  const [isDeleteDialogOpen, setIsDeleteDialogOpen] = useState(false);
 
   const priorityClass = (task.priority ?? "Medium").toLowerCase();
 
@@ -59,10 +58,17 @@ function TaskCard({ task }: TaskCardProps) {
     setIsEditing(false);
   }
 
+  function handleDeleteClick() {
+    setIsDeleteDialogOpen(true);
+  }
+
+  function handleConfirmDelete() {
+    deleteTask(task.id);
+    setIsDeleteDialogOpen(false);
+  }
+
   return (
-    <article
-      className={`task-card ${task.completed ? "task-completed" : ""}`}
-    >
+    <article className={`task-card ${task.completed ? "task-completed" : ""}`}>
       {isEditing ? (
         <form className="edit-task-form" onSubmit={handleUpdateTask}>
           <h3>Edit Task</h3>
@@ -138,17 +144,13 @@ function TaskCard({ task }: TaskCardProps) {
               </span>
             </div>
 
-            <h3 className={task.completed ? "completed" : ""}>
-              {task.title}
-            </h3>
+            <h3 className={task.completed ? "completed" : ""}>{task.title}</h3>
 
             {task.description && (
               <p className="task-description">{task.description}</p>
             )}
 
-            <span className="task-due-date">
-              Due: {task.dueDate}
-            </span>
+            <span className="task-due-date">Due: {task.dueDate}</span>
           </div>
 
           <div className="task-card-actions">
@@ -156,30 +158,31 @@ function TaskCard({ task }: TaskCardProps) {
               {task.completed ? "Completed" : "In Progress"}
             </span>
 
-            <button
-              type="button"
-              onClick={() => setIsEditing(true)}
-            >
+            <button type="button" onClick={() => setIsEditing(true)}>
               Edit
             </button>
 
-            <button
-              type="button"
-              onClick={() => toggleTask(task.id)}
-            >
+            <button type="button" onClick={() => toggleTask(task.id)}>
               {task.completed ? "Undo" : "Complete"}
             </button>
 
             <button
               type="button"
               className="delete-button"
-              onClick={() => deleteTask(task.id)}
+              onClick={handleDeleteClick}
             >
               Delete
             </button>
           </div>
         </>
       )}
+      <ConfirmDialog
+        isOpen={isDeleteDialogOpen}
+        title="Delete Task?"
+        message={`Are you sure you want to delete "${task.title}"? This action cannot be undone.`}
+        onConfirm={handleConfirmDelete}
+        onCancel={() => setIsDeleteDialogOpen(false)}
+      />
     </article>
   );
 }
