@@ -1,7 +1,13 @@
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 
-import type { TaskFilter, TaskCategory, TaskPriority } from "../types/task";
+import type {
+  TaskFilter,
+  TaskCategory,
+  TaskPriority,
+  Task,
+} from "../types/task";
+
 import "./Dashboard.css";
 
 import StatCard from "../components/StatCard/StatCard";
@@ -10,8 +16,10 @@ import TaskCard from "../components/TaskCard/TaskCard";
 import { useTasks } from "../context/TaskContext";
 import { getTodayDate } from "../utils/date";
 
+// Sıralama seçenekleri
+type TaskSort = "newest" | "oldest" | "priority" | "dueDate";
+
 function Dashboard() {
-  // Ortak görev verilerine Context üzerinden erişiyoruz.
   const { tasks, addTask } = useTasks();
 
   // Filtreleme state'leri
@@ -21,29 +29,29 @@ function Dashboard() {
     "All",
   );
 
+  // Sıralama state'i
+  const [sortBy, setSortBy] = useState<TaskSort>("newest");
+
   // Form state'leri
   const [title, setTitle] = useState("");
   const [description, setDescription] = useState("");
   const [dueDate, setDueDate] = useState(getTodayDate());
 
-  // Yeni görev eklerken kategori ve öncelik seçimi için state'ler
   const [category, setCategory] = useState<TaskCategory>("Personal");
+
   const [priority, setPriority] = useState<TaskPriority>("Medium");
 
   // Arama state'leri
   const [search, setSearch] = useState("");
   const [debouncedSearch, setDebouncedSearch] = useState("");
 
-  // Kullanıcı yazmayı bıraktıktan 300 ms sonra aramayı gerçekleştirir.
+  // Debounce arama
   useEffect(() => {
     const timer = setTimeout(() => {
       setDebouncedSearch(search);
     }, 300);
 
-    // Yeni bir arama geldiğinde önceki zamanlayıcıyı temizler.
-    return () => {
-      clearTimeout(timer);
-    };
+    return () => clearTimeout(timer);
   }, [search]);
 
   // Yeni görev ekleme
@@ -64,7 +72,6 @@ function Dashboard() {
       dueDate,
     });
 
-    // Formu temizle
     setTitle("");
     setDescription("");
     setCategory("Personal");
@@ -77,10 +84,9 @@ function Dashboard() {
 
   const inProgressCount = tasks.length - completedCount;
 
-  // Bugünün tarihi
   const today = getTodayDate();
 
-  // Arama ve filtreleme
+  // Önce arama ve filtreleme
   const filteredTasks = tasks.filter((task) => {
     const searchValue = debouncedSearch.toLowerCase().trim();
 
@@ -100,9 +106,41 @@ function Dashboard() {
       matchesStatus = task.dueDate > today && !task.completed;
     } else if (activeFilter === "completed") {
       matchesStatus = task.completed;
+    } else if (activeFilter === "overdue") {
+      matchesStatus = task.dueDate < today && !task.completed;
     }
 
     return matchesSearch && matchesCategory && matchesStatus;
+  });
+
+  // Filtrelenen görevleri sırala
+  const priorityOrder: Record<TaskPriority, number> = {
+    High: 1,
+    Medium: 2,
+    Low: 3,
+  };
+
+  const sortedTasks = [...filteredTasks].sort((a, b) => {
+    if (sortBy === "priority") {
+      return (
+        priorityOrder[a.priority ?? "Medium"] -
+        priorityOrder[b.priority ?? "Medium"]
+      );
+    }
+
+    if (sortBy === "dueDate") {
+      return a.dueDate.localeCompare(b.dueDate);
+    }
+
+    if (sortBy === "newest") {
+      return b.id - a.id;
+    }
+
+    if (sortBy === "oldest") {
+      return a.id - b.id;
+    }
+
+    return 0;
   });
 
   return (
@@ -204,7 +242,7 @@ function Dashboard() {
         </form>
       </section>
 
-      {/* Filters */}
+      {/* Filters and Sorting */}
       <section className="filter-section">
         <div className="filter-buttons">
           <button
@@ -233,6 +271,14 @@ function Dashboard() {
 
           <button
             type="button"
+            className={activeFilter === "overdue" ? "active" : ""}
+            onClick={() => setActiveFilter("overdue")}
+          >
+            Overdue
+          </button>
+
+          <button
+            type="button"
             className={activeFilter === "completed" ? "active" : ""}
             onClick={() => setActiveFilter("completed")}
           >
@@ -240,17 +286,29 @@ function Dashboard() {
           </button>
         </div>
 
-        <select
-          value={activeCategory}
-          onChange={(event) =>
-            setActiveCategory(event.target.value as TaskCategory | "All")
-          }
-        >
-          <option value="All">All Categories</option>
-          <option value="Personal">Personal</option>
-          <option value="Work">Work</option>
-          <option value="Development">Development</option>
-        </select>
+        <div className="filter-options">
+          <select
+            value={activeCategory}
+            onChange={(event) =>
+              setActiveCategory(event.target.value as TaskCategory | "All")
+            }
+          >
+            <option value="All">All Categories</option>
+            <option value="Personal">Personal</option>
+            <option value="Work">Work</option>
+            <option value="Development">Development</option>
+          </select>
+
+          <select
+            value={sortBy}
+            onChange={(event) => setSortBy(event.target.value as TaskSort)}
+          >
+            <option value="newest">Newest First</option>
+            <option value="oldest">Oldest First</option>
+            <option value="priority">Priority: High to Low</option>
+            <option value="dueDate">Due Date: Earliest First</option>
+          </select>
+        </div>
       </section>
 
       {/* Task List */}
@@ -258,8 +316,8 @@ function Dashboard() {
         <h2>My Tasks</h2>
 
         <div className="task-list">
-          {filteredTasks.length > 0 ? (
-            filteredTasks.map((task) => <TaskCard key={task.id} task={task} />)
+          {sortedTasks.length > 0 ? (
+            sortedTasks.map((task) => <TaskCard key={task.id} task={task} />)
           ) : (
             <p className="empty-message">No tasks found.</p>
           )}

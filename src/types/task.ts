@@ -2,7 +2,8 @@ export type TaskFilter =
   | "all"
   | "today"
   | "upcoming"
-  | "completed";
+  | "completed"
+  | "overdue";
 
 export type TaskCategory =
   | "Personal"
