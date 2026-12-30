@@ -1,3 +1,4 @@
+
 import { BrowserRouter, Routes, Route } from "react-router-dom";
 
 import Sidebar from "./components/Sidebar/Sidebar";
@@ -7,6 +8,7 @@ import MyTasks from "./pages/MyTasks";
 import Today from "./pages/Today";
 import Upcoming from "./pages/Upcoming";
 import Completed from "./pages/Completed";
+import Calendar from "./pages/Calendar";
 
 import { TaskProvider } from "./context/TaskContext";
 
@@ -25,6 +27,7 @@ function App() {
             <Route path="/today" element={<Today />} />
             <Route path="/upcoming" element={<Upcoming />} />
             <Route path="/completed" element={<Completed />} />
+            <Route path="/calendar" element={<Calendar />} />
           </Routes>
         </div>
       </TaskProvider>

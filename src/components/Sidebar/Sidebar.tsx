@@ -31,6 +31,10 @@ function Sidebar() {
           <li>
             <NavLink to="/completed">Completed</NavLink>
           </li>
+
+          <li>
+            <NavLink to="/calendar">Calendar</NavLink>
+          </li>
         </ul>
       </nav>
 
