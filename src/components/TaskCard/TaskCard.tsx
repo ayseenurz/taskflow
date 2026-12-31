@@ -9,9 +9,10 @@ import ConfirmDialog from "../ConfirmDialog/ConfirmDialog";
 
 type TaskCardProps = {
   task: Task;
+  onDelete?: () => void;
 };
 
-function TaskCard({ task }: TaskCardProps) {
+function TaskCard({ task, onDelete }: TaskCardProps) {
   const { toggleTask, deleteTask, updateTask } = useTasks();
 
   // Düzenleme formunun açık/kapalı durumunu tutar.
@@ -65,6 +66,7 @@ function TaskCard({ task }: TaskCardProps) {
   function handleConfirmDelete() {
     deleteTask(task.id);
     setIsDeleteDialogOpen(false);
+    onDelete?.();
   }
 
   return (

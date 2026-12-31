@@ -1,0 +1,76 @@
+
+.task-detail-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: rgba(25, 25, 40, 0.45);
+  backdrop-filter: blur(4px);
+}
+
+.task-detail-modal {
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 24px;
+  border-radius: 16px;
+  background: #f8f8fb;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+  animation: taskModalAppear 0.2s ease;
+}
+
+.task-detail-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.task-detail-header h2 {
+  margin: 0;
+  color: #303044;
+  font-size: 20px;
+}
+
+.task-detail-close {
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 8px;
+  background: #eeeeF5;
+  color: #555;
+  font-size: 23px;
+  cursor: pointer;
+}
+
+.task-detail-close:hover {
+  background: #e3e1fa;
+  color: #6865df;
+}
+
+.task-detail-modal .task-card {
+  margin: 0;
+  box-shadow: none;
+}
+
+@keyframes taskModalAppear {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 600px) {
+  .task-detail-modal {
+    padding: 16px;
+  }
+}

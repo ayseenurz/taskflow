@@ -329,3 +329,150 @@
     flex-direction: column;
   }
 }
+.calendar-task {
+  width: 100%;
+  border: none;
+  text-align: left;
+  cursor: pointer;
+  font-family: inherit;
+}
+
+.calendar-task:hover {
+  filter: brightness(0.96);
+}
+
+/* Category colors */
+
+.calendar-task.category-personal {
+  background: #eeedff;
+  color: #625dcc;
+}
+
+.calendar-task.category-work {
+  background: #e8f2ff;
+  color: #3475bd;
+}
+
+.calendar-task.category-development {
+  background: #e5f7f3;
+  color: #278b78;
+}
+
+/* Completed tasks */
+
+.calendar-task.completed-task {
+  opacity: 0.65;
+  text-decoration: line-through;
+}
+
+.calendar-legend {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-bottom: 18px;
+}
+
+.calendar-legend span {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: #777985;
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.legend-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+
+.personal-dot {
+  background: #817bdc;
+}
+
+.work-dot {
+  background: #5796d8;
+}
+
+.development-dot {
+  background: #4aaf9a;
+}
+
+/* Calendar statistics */
+
+.calendar-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.calendar-stat-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px;
+  background: white;
+  border: 1px solid #e9e9f0;
+  border-radius: 12px;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.calendar-stat-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 18px rgba(40, 40, 70, 0.06);
+}
+
+.calendar-stat-icon {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  border-radius: 10px;
+  font-size: 18px;
+  font-weight: 700;
+}
+
+.total-icon {
+  background: #eeedff;
+  color: #625dcc;
+}
+
+.completed-icon {
+  background: #e5f7ed;
+  color: #38966b;
+}
+
+.pending-icon {
+  background: #fff3df;
+  color: #d18b2f;
+}
+
+.calendar-stat-card p {
+  margin: 0 0 5px;
+  font-size: 12px;
+  color: #888;
+}
+
+.calendar-stat-card h3 {
+  margin: 0;
+  font-size: 23px;
+  color: #303044;
+}
+
+@media (max-width: 700px) {
+  .calendar-stats {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+
+  .calendar-stat-card {
+    padding: 14px;
+  }
+}
