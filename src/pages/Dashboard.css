@@ -323,3 +323,207 @@
     font-size: 12px;
   }
 }
+
+/* Analytics Section */
+
+.analytics-section {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 16px;
+  margin-bottom: 24px;
+}
+
+.analytics-section-header {
+  margin-bottom: 20px;
+}
+
+.analytics-section-header h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  color: #303044;
+}
+
+.analytics-section-header p {
+  margin: 0;
+  color: #888995;
+  font-size: 13px;
+}
+
+.analytics-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.analytics-card {
+  padding: 20px;
+  border: 1px solid #eeeef3;
+  border-radius: 12px;
+  background: #ffffff;
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.analytics-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 5px 18px rgba(40, 40, 70, 0.05);
+}
+
+.analytics-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  color: #777985;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.analytics-icon {
+  width: 34px;
+  height: 34px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 15px;
+}
+
+.purple-icon {
+  background: #eeedff;
+  color: #6865df;
+}
+
+.green-icon {
+  background: #e5f7ed;
+  color: #38966b;
+}
+
+.orange-icon {
+  background: #fff3df;
+  color: #d18b2f;
+}
+
+.analytics-card h3 {
+  margin: 18px 0 12px;
+  color: #303044;
+  font-size: 28px;
+}
+
+.analytics-card > p {
+  margin: 10px 0 0;
+  color: #9999a5;
+  font-size: 11px;
+}
+
+.analytics-progress {
+  height: 7px;
+  overflow: hidden;
+  border-radius: 10px;
+  background: #eeeef5;
+}
+
+.analytics-progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: #6865df;
+  transition: width 0.3s ease;
+}
+
+@media (max-width: 850px) {
+  .analytics-cards {
+    grid-template-columns: 1fr;
+  }
+}
+/* Weekly Productivity */
+
+.weekly-productivity-section {
+  background: #ffffff;
+  padding: 24px;
+  border-radius: 16px;
+  margin-bottom: 24px;
+}
+
+.weekly-section-header {
+  margin-bottom: 24px;
+}
+
+.weekly-section-header h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  color: #303044;
+}
+
+.weekly-section-header p {
+  margin: 0;
+  color: #888995;
+  font-size: 13px;
+}
+
+.weekly-chart {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 16px;
+  height: 210px;
+  padding-top: 10px;
+}
+
+.weekly-chart-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  min-width: 0;
+}
+
+.weekly-chart-count {
+  font-size: 12px;
+  font-weight: 600;
+  color: #6865df;
+}
+
+.weekly-chart-bar-container {
+  width: 100%;
+  max-width: 42px;
+  height: 150px;
+  display: flex;
+  align-items: flex-end;
+  background: #f1f0fa;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.weekly-chart-bar {
+  width: 100%;
+  min-height: 4px;
+  background: linear-gradient(180deg, #8985f2, #6865df);
+  border-radius: 8px;
+  transition: height 0.3s ease;
+}
+
+.weekly-chart-day {
+  font-size: 12px;
+  color: #777985;
+  font-weight: 500;
+}
+
+@media (max-width: 600px) {
+  .weekly-productivity-section {
+    padding: 16px;
+  }
+
+  .weekly-chart {
+    gap: 8px;
+  }
+
+  .weekly-chart-bar-container {
+    max-width: 30px;
+  }
+
+  .weekly-chart-day {
+    font-size: 10px;
+  }
+}

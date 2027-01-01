@@ -9,7 +9,7 @@ import {
 import type { ReactNode } from "react";
 import type { Task } from "../types/task";
 
-type TaskData = Omit<Task, "id" | "completed">;
+type TaskData = Omit<Task, "id" | "completed" | "completedAt">;
 
 type TaskContextType = {
   tasks: Task[];
@@ -118,11 +118,19 @@ export function TaskProvider({ children }: TaskProviderProps) {
   // Görevi tamamlama veya geri alma
   function toggleTask(taskId: number) {
     setTasks((currentTasks) =>
-      currentTasks.map((task) =>
-        task.id === taskId
-          ? { ...task, completed: !task.completed }
-          : task
-      )
+      currentTasks.map((task) => {
+        if (task.id !== taskId) {
+          return task;
+        }
+
+        const isNowCompleted = !task.completed;
+
+        return {
+          ...task,
+          completed: isNowCompleted,
+          completedAt: isNowCompleted ? getTodayDate() : undefined,
+        };
+      })
     );
   }
 

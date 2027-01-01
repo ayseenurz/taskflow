@@ -1,19 +1,8 @@
-export type TaskFilter =
-  | "all"
-  | "today"
-  | "upcoming"
-  | "completed"
-  | "overdue";
+export type TaskFilter = "all" | "today" | "upcoming" | "completed" | "overdue";
 
-export type TaskCategory =
-  | "Personal"
-  | "Work"
-  | "Development";
+export type TaskCategory = "Personal" | "Work" | "Development";
 
-export type TaskPriority =
-  | "Low"
-  | "Medium"
-  | "High";
+export type TaskPriority = "Low" | "Medium" | "High";
 
 export type Task = {
   id: number;
@@ -22,5 +11,6 @@ export type Task = {
   category: TaskCategory;
   priority: TaskPriority;
   completed: boolean;
+  completedAt?: string;
   dueDate: string;
 };

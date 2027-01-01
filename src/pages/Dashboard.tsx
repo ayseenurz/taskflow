@@ -8,6 +8,8 @@ import type {
   Task,
 } from "../types/task";
 
+import { getCompletionRate } from "../utils/analytics";
+
 import "./Dashboard.css";
 
 import StatCard from "../components/StatCard/StatCard";
@@ -15,6 +17,8 @@ import TaskCard from "../components/TaskCard/TaskCard";
 
 import { useTasks } from "../context/TaskContext";
 import { getTodayDate } from "../utils/date";
+
+import { getWeeklyStats } from "../utils/analytics";
 
 // Sıralama seçenekleri
 type TaskSort = "newest" | "oldest" | "priority" | "dueDate";
@@ -83,6 +87,17 @@ function Dashboard() {
   const completedCount = tasks.filter((task) => task.completed).length;
 
   const inProgressCount = tasks.length - completedCount;
+
+  // Analytics hesaplamaları
+  const completionRate = getCompletionRate(tasks);
+  const pendingCount = tasks.length - completedCount;
+
+  const weeklyStats = getWeeklyStats(tasks);
+
+  const maxWeeklyCompleted = Math.max(
+    ...weeklyStats.map((day) => day.completed),
+    1,
+  );
 
   const today = getTodayDate();
 
@@ -186,6 +201,91 @@ function Dashboard() {
             value={inProgressCount}
             description="Currently working"
           />
+        </div>
+      </section>
+
+      {/* Analytics Overview */}
+      <section className="analytics-section">
+        <div className="analytics-section-header">
+          <div>
+            <h2>Analytics Overview</h2>
+            <p>Track your productivity and progress.</p>
+          </div>
+        </div>
+
+        <div className="analytics-cards">
+          <div className="analytics-card">
+            <div className="analytics-card-header">
+              <span>Completion Rate</span>
+              <span className="analytics-icon purple-icon">%</span>
+            </div>
+
+            <h3>{completionRate}%</h3>
+
+            <div className="analytics-progress">
+              <div
+                className="analytics-progress-fill"
+                style={{ width: `${completionRate}%` }}
+              />
+            </div>
+
+            <p>Percentage of completed tasks</p>
+          </div>
+
+          <div className="analytics-card">
+            <div className="analytics-card-header">
+              <span>Completed Tasks</span>
+              <span className="analytics-icon green-icon">✓</span>
+            </div>
+
+            <h3>{completedCount}</h3>
+
+            <p>Successfully completed tasks</p>
+          </div>
+
+          <div className="analytics-card">
+            <div className="analytics-card-header">
+              <span>Pending Tasks</span>
+              <span className="analytics-icon orange-icon">◷</span>
+            </div>
+
+            <h3>{pendingCount}</h3>
+
+            <p>Tasks waiting to be completed</p>
+          </div>
+        </div>
+      </section>
+
+      {/* Weekly Productivity */}
+      <section className="weekly-productivity-section">
+        <div className="weekly-section-header">
+          <div>
+            <h2>Weekly Productivity</h2>
+            <p>Track your completed tasks throughout the week.</p>
+          </div>
+        </div>
+
+        <div className="weekly-chart">
+          {weeklyStats.map((day) => {
+            const barHeight = (day.completed / maxWeeklyCompleted) * 100;
+
+            return (
+              <div className="weekly-chart-item" key={day.day}>
+                <span className="weekly-chart-count">{day.completed}</span>
+
+                <div className="weekly-chart-bar-container">
+                  <div
+                    className="weekly-chart-bar"
+                    style={{
+                      height: `${Math.max(barHeight, 3)}%`,
+                    }}
+                  />
+                </div>
+
+                <span className="weekly-chart-day">{day.day}</span>
+              </div>
+            );
+          })}
         </div>
       </section>
 
