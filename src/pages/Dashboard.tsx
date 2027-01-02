@@ -1,11 +1,7 @@
 import { useEffect, useState } from "react";
 import type { FormEvent } from "react";
 
-import type {
-  TaskFilter,
-  TaskCategory,
-  TaskPriority,
-} from "../types/task";
+import type { TaskFilter, TaskCategory, TaskPriority } from "../types/task";
 
 import "./Dashboard.css";
 
@@ -39,6 +35,8 @@ function Dashboard() {
   const [category, setCategory] = useState<TaskCategory>("Personal");
 
   const [priority, setPriority] = useState<TaskPriority>("Medium");
+
+  const [isAddTaskOpen, setIsAddTaskOpen] = useState(false);
 
   // Arama state'leri
   const [search, setSearch] = useState("");
@@ -76,6 +74,7 @@ function Dashboard() {
     setCategory("Personal");
     setPriority("Medium");
     setDueDate(getTodayDate());
+    setIsAddTaskOpen(false);
   }
 
   // İstatistikler
@@ -190,55 +189,70 @@ function Dashboard() {
 
       {/* Add Task */}
       <section className="add-task-section">
-        <h2>Add New Task</h2>
+        <div className="add-task-header">
+          <div>
+            <h2>Add New Task</h2>
+            <p>Create a task and keep your day organized.</p>
+          </div>
 
-        <form onSubmit={handleAddTask}>
-          <input
-            type="text"
-            placeholder="Task title"
-            value={title}
-            onChange={(event) => setTitle(event.target.value)}
-            required
-          />
-
-          <input
-            type="text"
-            placeholder="Task description"
-            value={description}
-            onChange={(event) => setDescription(event.target.value)}
-          />
-
-          <select
-            value={category}
-            onChange={(event) =>
-              setCategory(event.target.value as TaskCategory)
-            }
+          <button
+            type="button"
+            className="toggle-add-task-button"
+            onClick={() => setIsAddTaskOpen((previous) => !previous)}
           >
-            <option value="Personal">Personal</option>
-            <option value="Work">Work</option>
-            <option value="Development">Development</option>
-          </select>
+            {isAddTaskOpen ? "Cancel" : "+ Add Task"}
+          </button>
+        </div>
 
-          <select
-            value={priority}
-            onChange={(event) =>
-              setPriority(event.target.value as TaskPriority)
-            }
-          >
-            <option value="Low">Low Priority</option>
-            <option value="Medium">Medium Priority</option>
-            <option value="High">High Priority</option>
-          </select>
+        {isAddTaskOpen && (
+          <form onSubmit={handleAddTask}>
+            <input
+              type="text"
+              placeholder="Task title"
+              value={title}
+              onChange={(event) => setTitle(event.target.value)}
+              required
+            />
 
-          <input
-            type="date"
-            value={dueDate}
-            onChange={(event) => setDueDate(event.target.value)}
-            required
-          />
+            <input
+              type="text"
+              placeholder="Task description"
+              value={description}
+              onChange={(event) => setDescription(event.target.value)}
+            />
 
-          <button type="submit">Add Task</button>
-        </form>
+            <select
+              value={category}
+              onChange={(event) =>
+                setCategory(event.target.value as TaskCategory)
+              }
+            >
+              <option value="Personal">Personal</option>
+              <option value="Work">Work</option>
+              <option value="Development">Development</option>
+            </select>
+
+            <select
+              value={priority}
+              onChange={(event) =>
+                setPriority(event.target.value as TaskPriority)
+              }
+            >
+              <option value="Low">Low Priority</option>
+              <option value="Medium">Medium Priority</option>
+              <option value="High">High Priority</option>
+            </select>
+
+            <input
+              type="date"
+              value={dueDate}
+              onChange={(event) => setDueDate(event.target.value)}
+              required
+            />
+
+            <button type="submit">Add Task</button>
+          </form>
+        )}
       </section>
 
       {/* Filters and Sorting */}
